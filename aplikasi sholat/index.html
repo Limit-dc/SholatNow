@@ -1,0 +1,398 @@
+<!DOCTYPE html>
+<html lang="id">
+
+<head>
+
+    <meta charset="UTF-8">
+
+    <meta name="viewport"
+          content="width=device-width, initial-scale=1.0">
+
+    <title>ShalatNow | Jadwal Salat</title>
+
+    <!-- Tailwind -->
+
+    <script src="https://cdn.tailwindcss.com"></script>
+
+    <!-- Google Font -->
+
+    <link rel="preconnect"
+          href="https://fonts.googleapis.com">
+
+    <link rel="preconnect"
+          href="https://fonts.gstatic.com"
+          crossorigin>
+
+    <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;600;700;800&display=swap"
+          rel="stylesheet">
+
+    <!-- Font Awesome -->
+
+    <link rel="stylesheet"
+          href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.6.0/css/all.min.css">
+
+    <!-- CSS -->
+
+    <link rel="stylesheet"
+          href="css/style.css">
+
+</head>
+
+<body>
+
+<!-- Background -->
+
+<div class="background-pattern"></div>
+
+<!-- Main -->
+
+<div class="container-app">
+
+<!-- ========================= -->
+
+<!-- HERO -->
+
+<!-- ========================= -->
+
+<header class="hero">
+
+<div class="hero-overlay"></div>
+
+<div class="hero-content">
+
+<div class="hero-top">
+
+<div class="hero-logo">
+
+<i class="fa-solid fa-mosque"></i>
+
+</div>
+
+<div class="hero-clock">
+
+<span id="clock">
+
+00:00:00
+
+</span>
+
+</div>
+
+</div>
+
+<h1>
+
+ShalatNow
+
+</h1>
+
+<p>
+
+Prayer Time Dashboard
+
+</p>
+
+<div class="hero-divider"></div>
+
+<div class="hero-location">
+
+<i class="fa-solid fa-location-dot"></i>
+
+<span id="city">
+
+Mendeteksi Lokasi...
+
+</span>
+
+</div>
+
+<div class="hero-date">
+
+<div>
+
+<i class="fa-solid fa-calendar-days"></i>
+
+<span id="gregorian">
+
+-
+
+</span>
+
+</div>
+
+<div>
+
+<i class="fa-solid fa-moon"></i>
+
+<span id="hijri">
+
+-
+
+</span>
+
+</div>
+
+</div>
+
+</div>
+
+</header>
+
+<!-- ========================= -->
+<!-- NEXT PRAYER -->
+<!-- ========================= -->
+
+<section class="next-prayer">
+
+    <div class="next-header">
+
+        <i class="fa-solid fa-clock"></i>
+
+        <span>Salat Berikutnya</span>
+
+    </div>
+
+    <h2 id="nextPrayer">
+
+        Memuat...
+
+    </h2>
+
+    <div id="countdown">
+
+        00:00:00
+
+    </div>
+
+</section>
+
+<!-- ========================= -->
+<!-- INFORMATION -->
+<!-- ========================= -->
+
+<section class="info-section">
+
+    <div class="info-card">
+
+        <div class="info-icon">
+
+            <i class="fa-solid fa-location-dot"></i>
+
+        </div>
+
+        <div>
+
+            <h3>Koordinat</h3>
+
+            <p id="coordinate">
+
+                -
+
+            </p>
+
+        </div>
+
+    </div>
+
+    <div class="info-card">
+
+        <div class="info-icon">
+
+            <i class="fa-solid fa-calendar-check"></i>
+
+        </div>
+
+        <div>
+
+            <h3>Hari Ini</h3>
+
+            <p id="today">
+
+                -
+
+            </p>
+
+        </div>
+
+    </div>
+
+</section>
+
+<!-- ========================= -->
+<!-- JADWAL SHALAT -->
+<!-- ========================= -->
+
+<section class="schedule">
+
+    <div class="section-title">
+
+        <i class="fa-solid fa-mosque"></i>
+
+        <h2>Jadwal Salat Hari Ini</h2>
+
+    </div>
+
+    <div class="schedule-grid">
+
+<!-- SUBUH -->
+
+<div class="prayer-card" id="card-fajr">
+
+    <div class="prayer-icon">
+        🌄
+    </div>
+
+    <div class="prayer-name">
+        Subuh
+    </div>
+
+    <div class="prayer-time" id="fajr">
+        --:--
+    </div>
+
+</div>
+
+<!-- TERBIT -->
+
+<div class="prayer-card" id="card-sunrise">
+
+    <div class="prayer-icon">
+        🌅
+    </div>
+
+    <div class="prayer-name">
+        Terbit
+    </div>
+
+    <div class="prayer-time" id="sunrise">
+        --:--
+    </div>
+
+</div>
+
+<!-- DZUHUR -->
+
+<div class="prayer-card" id="card-dhuhr">
+
+    <div class="prayer-icon">
+        ☀️
+    </div>
+
+    <div class="prayer-name">
+        Dzuhur
+    </div>
+
+    <div class="prayer-time" id="dhuhr">
+        --:--
+    </div>
+
+</div>
+
+<!-- ASHAR -->
+
+<div class="prayer-card" id="card-asr">
+
+    <div class="prayer-icon">
+        🌤️
+    </div>
+
+    <div class="prayer-name">
+        Ashar
+    </div>
+
+    <div class="prayer-time" id="asr">
+        --:--
+    </div>
+
+</div>
+
+<!-- MAGHRIB -->
+
+<div class="prayer-card" id="card-maghrib">
+
+    <div class="prayer-icon">
+        🌇
+    </div>
+
+    <div class="prayer-name">
+        Maghrib
+    </div>
+
+    <div class="prayer-time" id="maghrib">
+        --:--
+    </div>
+
+</div>
+
+<!-- ISYA -->
+
+<div class="prayer-card" id="card-isha">
+
+    <div class="prayer-icon">
+        🌙
+    </div>
+
+    <div class="prayer-name">
+        Isya
+    </div>
+
+    <div class="prayer-time" id="isha">
+        --:--
+    </div>
+
+</div>
+
+</div>
+
+</section>
+<!-- ========================= -->
+<!-- QUOTE -->
+<!-- ========================= -->
+
+<section class="quote-card">
+
+    <div class="quote-icon">
+
+        ﷽
+
+    </div>
+
+    <p>
+
+        "Sesungguhnya salat itu adalah kewajiban yang telah ditentukan waktunya atas orang-orang yang beriman."
+
+    </p>
+
+    <span>
+
+        (QS. An-Nisa: 103)
+
+    </span>
+
+</section>
+
+<footer class="footer">
+
+    <p>
+
+        © 2026 ShalatNow
+
+    </p>
+
+    <small>
+
+        Dibuat oleh Muhammad Zain Hidayat
+
+    </small>
+
+</footer>
+
+</div>
+
+<script src="js/utils.js"></script>
+<script src="js/ui.js"></script>
+<script src="js/api.js"></script>
+<script src="js/location.js"></script>
+<script src="js/app.js"></script>
+</body>
+</html>
